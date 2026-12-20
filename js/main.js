@@ -101,8 +101,8 @@
       return `<span class="ln">${html}${cm ? `<span class="t-cm">${esc(cm)}</span>` : ''}</span>`;
     };
     const tabs = dlg.querySelector('.code-dlg__tabs');
-    const load = async path => {
-      dl.href = path; dl.setAttribute('download', path.split('/').pop());
+    const load = async (path, name) => {
+      dl.href = path; dl.setAttribute('download', name || path.split('/').pop());
       out.textContent = 'Loading…'; raw = '';
       tabs.querySelectorAll('button').forEach(t => t.setAttribute('aria-selected', t.dataset.path === path));
       try {
@@ -116,13 +116,17 @@
     };
     /* data-code takes one path or several separated by commas: each one gets a tab */
     document.querySelectorAll('[data-code]').forEach(b => b.addEventListener('click', () => {
-      const files = b.dataset.code.split(',').map(s => s.trim()).filter(Boolean);
-      ttl.textContent = b.dataset.title || files[0];
-      tabs.innerHTML = files.map(f => `<button type="button" role="tab" data-path="${esc(f)}">${esc(f.split('/').pop())}</button>`).join('');
+      /* each entry is "path" or "path|tab name" */
+      const files = b.dataset.code.split(',').map(s => s.trim()).filter(Boolean).map(s => {
+        const [path, name] = s.split('|').map(x => x.trim());
+        return { path, name: name || path.split('/').pop() };
+      });
+      ttl.textContent = b.dataset.title || files[0].name;
+      tabs.innerHTML = files.map(f => `<button type="button" role="tab" data-path="${esc(f.path)}" data-name="${esc(f.name)}">${esc(f.name)}</button>`).join('');
       tabs.hidden = files.length < 2;
-      tabs.querySelectorAll('button').forEach(t => t.addEventListener('click', () => load(t.dataset.path)));
+      tabs.querySelectorAll('button').forEach(t => t.addEventListener('click', () => load(t.dataset.path, t.dataset.name)));
       dlg.showModal();
-      load(files[0]);
+      load(files[0].path, files[0].name);
     }));
     dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });

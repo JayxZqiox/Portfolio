@@ -291,83 +291,82 @@
             <!-- Animated logic demo. To show a real video instead, replace this <svg> with:
                  <video src="videos/smart-refill.mp4" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover"></video>
                  (keep the mp4 under ~10 MB so the page stays fast) -->
-            <svg class="scene" viewBox="0 0 400 250" role="img" aria-label="Animation of the refill logic: coins dispense water, a low-water alert sounds below 30 percent, sales are blocked below 20 percent, the pump refills below 10 percent and stops at 95 percent">
-              <defs>
-                <linearGradient id="rfbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#141948"/><stop offset="1" stop-color="#2A1F66"/></linearGradient>
-                <clipPath id="rftank"><rect x="42" y="42" width="106" height="146" rx="6"/></clipPath>
-              </defs>
-              <rect width="400" height="250" fill="url(#rfbg)"/>
-              <!-- supply pipe + pump -->
-              <path d="M22 198 V30 H70 V42" fill="none" stroke="#5A5F8C" stroke-width="6" stroke-linejoin="round"/>
-              <path class="rf-flow" d="M22 198 V30 H70 V42" fill="none" stroke="#8FD3FF" stroke-width="2.5" stroke-dasharray="6 8"/>
-              <g transform="translate(22 212)"><circle r="14" fill="#3D4170" stroke="#5A5F8C" stroke-width="2"/><g class="rf-imp"><path d="M0 -9 V9 M-9 0 H9" stroke="#EEF0FF" stroke-width="3" stroke-linecap="round"/></g></g>
-              <text x="22" y="242" text-anchor="middle" fill="#fff" opacity=".6" font-size="8">PUMP</text>
-              <!-- tank -->
-              <rect x="40" y="40" width="110" height="150" rx="8" fill="rgba(255,255,255,.06)" stroke="#C9CCF0" stroke-width="2"/>
-              <g clip-path="url(#rftank)">
-                <line class="rf-flow rf-inlet" x1="70" y1="42" x2="70" y2="188" stroke="#8FD3FF" stroke-width="3" stroke-dasharray="6 6"/>
-                <rect class="rf-water" x="42" y="42" width="106" height="146" fill="#2DD4EE" opacity=".55"/>
-              </g>
-              <g stroke-width="1" stroke-dasharray="3 3" font-size="7" text-anchor="end">
-                <line x1="42" y1="49.3" x2="148" y2="49.3" stroke="#3BE38B"/><text x="146" y="58" fill="#3BE38B" stroke="none">95%</text>
-                <line x1="42" y1="144.2" x2="148" y2="144.2" stroke="#F5C542"/><text x="146" y="141" fill="#F5C542" stroke="none">30%</text>
-                <line x1="42" y1="158.8" x2="148" y2="158.8" stroke="#FF9F43"/><text x="146" y="155.6" fill="#FF9F43" stroke="none">20%</text>
-                <line x1="42" y1="173.4" x2="148" y2="173.4" stroke="#FF4D6D"/><text x="146" y="170.2" fill="#FF4D6D" stroke="none">10%</text>
-              </g>
-              <!-- status pill -->
-              <rect x="50" y="198" width="90" height="16" rx="8" fill="rgba(255,255,255,.1)"/>
-              <g font-size="8" text-anchor="middle">
-                <text class="rf-t rf-t1" x="95" y="209" fill="#3BE38B">DISPENSING</text>
-                <text class="rf-t rf-t2" x="95" y="209" fill="#F5C542">LOW WATER</text>
-                <text class="rf-t rf-t3" x="95" y="209" fill="#FF4D6D">SALE BLOCKED</text>
-                <text class="rf-t rf-t4" x="95" y="209" fill="#8FD3FF">REFILLING</text>
-                <text class="rf-t rf-t5" x="95" y="209" fill="#3BE38B">TANK FULL</text>
-              </g>
-              <!-- outlet, valve, cup -->
-              <path d="M150 180 H178 V194" fill="none" stroke="#5A5F8C" stroke-width="5"/>
-              <rect class="rf-valve" x="158" y="174" width="12" height="12" rx="2" fill="#5A5F8C"/>
-              <line class="rf-stream" x1="178" y1="196" x2="178" y2="224" stroke="#2DD4EE" stroke-width="3" stroke-linecap="round"/>
-              <path d="M168 210 L170 232 H186 L188 210" fill="rgba(255,255,255,.12)" stroke="#EEF0FF" stroke-width="1.5"/>
-              <!-- coin slot, LED, buzzer -->
-              <rect x="164" y="40" width="30" height="34" rx="5" fill="#3D4170" stroke="#5A5F8C"/>
-              <rect x="171" y="46" width="16" height="3" rx="1.5" fill="#15163A"/>
-              <text x="179" y="65" text-anchor="middle" fill="#fff" font-size="9">₱1</text>
-              <g class="rf-deny"><rect x="164" y="40" width="30" height="34" rx="5" fill="#FF4D6D"/><text x="179" y="61" text-anchor="middle" fill="#fff" font-size="8">LOW</text></g>
-              <circle class="rf-coin rf-c1" cx="179" cy="30" r="6" fill="#F5C542" stroke="#FFB020" stroke-width="1.5"/>
-              <circle class="rf-coin rf-c2" cx="179" cy="30" r="6" fill="#F5C542" stroke="#FFB020" stroke-width="1.5"/>
-              <circle class="rf-coin rf-c3" cx="179" cy="30" r="6" fill="#F5C542" stroke="#FFB020" stroke-width="1.5"/>
-              <circle class="rf-led" cx="179" cy="92" r="6" fill="#3BE38B"/>
-              <circle cx="179" cy="116" r="7" fill="#3D4170" stroke="#5A5F8C"/><circle cx="179" cy="116" r="2.5" fill="#15163A"/>
-              <g class="rf-buzz" fill="none" stroke="#FF4D6D" stroke-width="2" stroke-linecap="round"><path d="M190 110 Q194 116 190 122"/><path d="M195 106 Q201 116 195 126"/></g>
-              <!-- logic panel -->
-              <rect x="208" y="20" width="182" height="210" rx="14" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.2)"/>
-              <text x="222" y="42" fill="#fff" opacity=".8" font-size="10">Arduino logic</text>
-              <circle class="iz-live" cx="374" cy="38" r="4" fill="#3BE38B"/>
-              <g fill="#8B6CFF">
-                <rect class="rf-s rf-s1" x="216" y="52" width="166" height="30" rx="8"/>
-                <rect class="rf-s rf-s2" x="216" y="86" width="166" height="30" rx="8"/>
-                <rect class="rf-s rf-s3" x="216" y="120" width="166" height="30" rx="8"/>
-                <rect class="rf-s rf-s4" x="216" y="154" width="166" height="30" rx="8"/>
-                <rect class="rf-s rf-s5" x="216" y="188" width="166" height="30" rx="8"/>
-              </g>
-              <g fill="#fff" font-size="8.5">
-                <text x="226" y="65">Coin + level ≥ 20%</text><text x="226" y="76" opacity=".7" font-size="7.5">Open valve for 8 s</text>
-                <text x="226" y="99">Level &lt; 30%</text><text x="226" y="110" opacity=".7" font-size="7.5">Red LED + buzzer alert</text>
-                <text x="226" y="133">Level &lt; 20%</text><text x="226" y="144" opacity=".7" font-size="7.5">Deny sale + error beep</text>
-                <text x="226" y="167">Level &lt; 10%</text><text x="226" y="178" opacity=".7" font-size="7.5">Refill pump ON</text>
-                <text x="226" y="201">Level ≥ 95%</text><text x="226" y="212" opacity=".7" font-size="7.5">Pump OFF + 3 beeps</text>
-              </g>
-            </svg>
+            <svg class="scene" viewBox="0 0 400 250" role="img" aria-label="Animation of the Smart Refill logic: 1 and 5 peso coins open the valve for 6 and 9 seconds; below 20 percent the red LED turns on, the coin slot switches off and the alarm sounds; after a 5 second countdown the pump refills from the supply tank and stops at 95 percent with 3 beeps; an LCD shows each message">
+  <defs><linearGradient id="rfbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#141948"/><stop offset="1" stop-color="#2A1F66"/></linearGradient>
+  <clipPath id="rfmain"><rect x="72" y="42" width="86" height="146" rx="6"/></clipPath>
+  <clipPath id="rfsup"><rect x="10" y="112" width="36" height="76" rx="4"/></clipPath></defs>
+  <rect width="400" height="250" fill="url(#rfbg)"/>
+  <text x="28" y="104" text-anchor="middle" fill="#fff" opacity=".6" font-size="7.5">SUPPLY</text>
+  <rect x="8" y="110" width="40" height="80" rx="6" fill="rgba(255,255,255,.06)" stroke="#C9CCF0" stroke-width="1.5"/>
+  <g clip-path="url(#rfsup)"><rect class="rf-supply" x="10" y="112" width="36" height="76" fill="#2DD4EE" opacity=".45"/></g>
+  <line x1="10" y1="176.6" x2="46" y2="176.6" stroke="#FF9F43" stroke-dasharray="3 3"/><text x="44" y="173.5" text-anchor="end" fill="#FF9F43" font-size="6.5">15%</text>
+  <path d="M28 190 V200 M42 214 H58 V28 H100 V42" fill="none" stroke="#5A5F8C" stroke-width="5" stroke-linejoin="round"/>
+  <g class="rf-pumpon"><path class="rf-dash" d="M42 214 H58 V28 H100 V42" fill="none" stroke="#8FD3FF" stroke-width="2.2" stroke-dasharray="6 8"/></g>
+  <g transform="translate(28 214)"><circle r="13" fill="#3D4170" stroke="#5A5F8C" stroke-width="2"/><g class="rf-imp"><path d="M0 -8 V8 M-8 0 H8" stroke="#EEF0FF" stroke-width="3" stroke-linecap="round"/></g></g>
+  <text x="28" y="242" text-anchor="middle" fill="#fff" opacity=".6" font-size="7.5">PUMP</text>
+  <rect x="70" y="40" width="90" height="150" rx="8" fill="rgba(255,255,255,.06)" stroke="#C9CCF0" stroke-width="2"/>
+  <g clip-path="url(#rfmain)"><g class="rf-pumpon"><line class="rf-dash" x1="100" y1="42" x2="100" y2="188" stroke="#8FD3FF" stroke-width="3" stroke-dasharray="6 6"/></g>
+  <rect class="rf-water" x="72" y="42" width="86" height="146" fill="#2DD4EE" opacity=".55"/></g>
+  <line x1="72" y1="49.3" x2="158" y2="49.3" stroke="#3BE38B" stroke-dasharray="3 3"/><text x="156" y="57.8" text-anchor="end" fill="#3BE38B" font-size="7">95%</text>
+  <line x1="72" y1="144.2" x2="158" y2="144.2" stroke="#F5C542" stroke-dasharray="3 3"/><text x="156" y="141.2" text-anchor="end" fill="#F5C542" font-size="7">30%</text>
+  <line x1="72" y1="158.8" x2="158" y2="158.8" stroke="#FF4D6D" stroke-dasharray="3 3"/><text x="156" y="155.8" text-anchor="end" fill="#FF4D6D" font-size="7">20%</text>
+  <text x="115" y="204" text-anchor="middle" fill="#fff" opacity=".6" font-size="7.5">MAIN TANK</text>
+  <path d="M160 180 H188 V194" fill="none" stroke="#5A5F8C" stroke-width="5"/>
+  <rect x="166" y="174" width="12" height="12" rx="2" fill="#5A5F8C"/><rect class="rf-open" x="166" y="174" width="12" height="12" rx="2" fill="#3BE38B"/>
+  <line class="rf-open" x1="188" y1="196" x2="188" y2="224" stroke="#2DD4EE" stroke-width="3" stroke-linecap="round"/>
+  <path d="M178 210 L180 232 H196 L198 210" fill="rgba(255,255,255,.12)" stroke="#EEF0FF" stroke-width="1.5"/>
+  <rect x="170" y="40" width="34" height="32" rx="5" fill="#3D4170" stroke="#5A5F8C"/>
+  <rect x="179" y="46" width="16" height="3" rx="1.5" fill="#15163A"/>
+  <text x="187" y="64" text-anchor="middle" fill="#fff" font-size="8">COIN</text>
+  <circle cx="199" cy="45" r="2.5" fill="#5A5F8C"/><circle class="rf-pwr" cx="199" cy="45" r="2.5" fill="#3BE38B"/>
+  <g class="rf-off"><rect x="170" y="40" width="34" height="32" rx="5" fill="#FF4D6D"/><text x="187" y="60" text-anchor="middle" fill="#fff" font-size="8">OFF</text></g>
+  <g class="rf-c1"><circle cx="187" cy="30" r="7" fill="#F5C542" stroke="#FFB020" stroke-width="1.5"/><text x="187" y="33.5" text-anchor="middle" fill="#8A5A00" font-size="9">1</text></g><g class="rf-c5"><circle cx="187" cy="30" r="7" fill="#F5C542" stroke="#FFB020" stroke-width="1.5"/><text x="187" y="33.5" text-anchor="middle" fill="#8A5A00" font-size="9">5</text></g><g class="rf-c1b"><circle cx="187" cy="30" r="7" fill="#F5C542" stroke="#FFB020" stroke-width="1.5"/><text x="187" y="33.5" text-anchor="middle" fill="#8A5A00" font-size="9">1</text></g><g class="rf-cx"><circle cx="187" cy="30" r="7" fill="#F5C542" stroke="#FFB020" stroke-width="1.5"/><text x="187" y="33.5" text-anchor="middle" fill="#8A5A00" font-size="9">1</text></g>
+  <rect x="174" y="86" width="16" height="48" rx="8" fill="#15163A" stroke="#5A5F8C"/>
+  <circle class="rf-led-b" cx="182" cy="96" r="5" fill="#4D8BFF"/>
+  <circle class="rf-led-y" cx="182" cy="110" r="5" fill="#F5C542"/>
+  <circle class="rf-led-r" cx="182" cy="124" r="5" fill="#FF4D6D"/>
+  <circle cx="182" cy="152" r="7" fill="#3D4170" stroke="#5A5F8C"/><circle cx="182" cy="152" r="2.5" fill="#15163A"/>
+  <g class="rf-buzz" fill="none" stroke="#FF4D6D" stroke-width="2" stroke-linecap="round"><path d="M193 146 Q197 152 193 158"/><path d="M198 142 Q204 152 198 162"/></g>
+  <rect x="212" y="14" width="180" height="222" rx="14" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.2)"/>
+  <rect x="220" y="22" width="164" height="46" rx="6" fill="#1E3B12" stroke="#0E1A08" stroke-width="2"/>
+  <rect x="224" y="26" width="156" height="38" rx="3" fill="#9BD34F"/>
+  <g class="rf-l0 rf-mono" fill="#16300B" font-size="10.5"><text class="rf-mono" x="230" y="41">Tank:  50%</text><text class="rf-mono" x="230" y="57">Supply:  85%</text></g>
+  <g class="rf-l1 rf-mono" fill="#16300B" font-size="10.5"><text class="rf-mono" x="230" y="41">1 peso</text><text class="rf-mono" x="230" y="57">Dispensing...</text></g>
+  <g class="rf-l2 rf-mono" fill="#16300B" font-size="10.5"><text class="rf-mono" x="230" y="41">Tank:  41%</text><text class="rf-mono" x="230" y="57">Supply:  85%</text></g>
+  <g class="rf-l3 rf-mono" fill="#16300B" font-size="10.5"><text class="rf-mono" x="230" y="41">5 pesos</text><text class="rf-mono" x="230" y="57">Dispensing...</text></g>
+  <g class="rf-l4 rf-mono" fill="#16300B" font-size="10.5"><text class="rf-mono" x="230" y="41">Tank:  27%</text><text class="rf-mono" x="230" y="57">Supply:  85%</text></g>
+  <g class="rf-l5 rf-mono" fill="#16300B" font-size="10.5"><text class="rf-mono" x="230" y="41">1 peso</text><text class="rf-mono" x="230" y="57">Dispensing...</text></g>
+  <g class="rf-l6 rf-mono" fill="#16300B" font-size="10.5"><text class="rf-mono" x="230" y="41">Coin slot OFF</text><text class="rf-mono" x="230" y="57">No water</text></g>
+  <g class="rf-l7 rf-mono" fill="#16300B" font-size="10.5"><text class="rf-mono" x="230" y="41">Tank low!</text><text class="rf-mono" x="230" y="57">Refill in 5 s</text></g>
+  <g class="rf-l8 rf-mono" fill="#16300B" font-size="10.5"><text class="rf-mono" x="230" y="41">Tank low!</text><text class="rf-mono" x="230" y="57">Refill in 4 s</text></g>
+  <g class="rf-l9 rf-mono" fill="#16300B" font-size="10.5"><text class="rf-mono" x="230" y="41">Tank low!</text><text class="rf-mono" x="230" y="57">Refill in 3 s</text></g>
+  <g class="rf-l10 rf-mono" fill="#16300B" font-size="10.5"><text class="rf-mono" x="230" y="41">Tank low!</text><text class="rf-mono" x="230" y="57">Refill in 2 s</text></g>
+  <g class="rf-l11 rf-mono" fill="#16300B" font-size="10.5"><text class="rf-mono" x="230" y="41">Tank low!</text><text class="rf-mono" x="230" y="57">Refill in 1 s</text></g>
+  <g class="rf-l12 rf-mono" fill="#16300B" font-size="10.5"><text class="rf-mono" x="230" y="41">Refilling...</text><text class="rf-mono" x="230" y="57"></text></g>
+  <g class="rf-l13 rf-mono" fill="#16300B" font-size="10.5"><text class="rf-mono" x="230" y="41">Tank:  40% R</text><text class="rf-mono" x="230" y="57">Supply:  71%</text></g>
+  <g class="rf-l14 rf-mono" fill="#16300B" font-size="10.5"><text class="rf-mono" x="230" y="41">Tank:  63% R</text><text class="rf-mono" x="230" y="57">Supply:  59%</text></g>
+  <g class="rf-l15 rf-mono" fill="#16300B" font-size="10.5"><text class="rf-mono" x="230" y="41">Tank:  86% R</text><text class="rf-mono" x="230" y="57">Supply:  46%</text></g>
+  <g class="rf-l16 rf-mono" fill="#16300B" font-size="10.5"><text class="rf-mono" x="230" y="41">Refill done</text><text class="rf-mono" x="230" y="57">Tank full</text></g>
+  <g class="rf-l17 rf-mono" fill="#16300B" font-size="10.5"><text class="rf-mono" x="230" y="41">Tank:  95%</text><text class="rf-mono" x="230" y="57">Supply:  40%</text></g>
+  <rect class="rf-r0" x="218" y="76" width="168" height="30" rx="8" fill="#8B6CFF"/>
+  <text x="226" y="88" fill="#fff" font-size="8.5">Coin: ₱1 → 6 s · ₱5 → 9 s</text><text x="226" y="99" fill="#fff" opacity=".7" font-size="7.5">Valve opens, 1 beep when done</text>
+  <rect class="rf-r1" x="218" y="110" width="168" height="30" rx="8" fill="#8B6CFF"/>
+  <text x="226" y="122" fill="#fff" font-size="8.5">Tank &lt; 20%</text><text x="226" y="133" fill="#fff" opacity=".7" font-size="7.5">Red LED, coin slot OFF, alarm</text>
+  <rect class="rf-r2" x="218" y="144" width="168" height="30" rx="8" fill="#8B6CFF"/>
+  <text x="226" y="156" fill="#fff" font-size="8.5">Tank &lt; 20% + supply ≥ 15%</text><text x="226" y="167" fill="#fff" opacity=".7" font-size="7.5">5 s countdown, then pump ON</text>
+  <rect class="rf-r3" x="218" y="178" width="168" height="30" rx="8" fill="#8B6CFF"/>
+  <text x="226" y="190" fill="#fff" font-size="8.5">Tank ≥ 95% (or 60 s timeout)</text><text x="226" y="201" fill="#fff" opacity=".7" font-size="7.5">Pump OFF + 3 beeps</text>
+  <text x="302" y="225" text-anchor="middle" fill="#fff" opacity=".55" font-size="7">B1 = emergency stop · B2 = manual refill</text>
+  </svg>
           </div>
         </div>
         <div class="reveal" style="--d:.1s">
           <h3>Smart Refill Module</h3>
           <p class="what grad">Embedded system in assembly</p>
-          <p class="desc">An Arduino add-on for water vending machines. It refills the tank automatically, stops before overflowing, dispenses on coin insert, and blocks sales when the tank is too low so no one loses their coin.</p>
-          <ul class="tags"><li>Arduino Uno</li><li>AVR Assembly</li><li>Water level sensors</li><li>Pump control</li></ul>
+          <p class="desc">An Arduino add-on for water vending machines, with all the machine logic written in AVR assembly. Two ultrasonic sensors track the main tank and the supply. A ₱1 coin opens the valve for 6 seconds and a ₱5 coin for 9. Below 20% the coin slot powers off so no one loses a coin, the alarm sounds, and after a 5 second countdown the pump refills the tank until it reaches 95%. An LCD shows every step, Button 1 is an emergency stop, and Button 2 starts a manual refill.</p>
+          <ul class="tags"><li>Arduino Uno</li><li>AVR Assembly</li><li>Ultrasonic sensors</li><li>Interrupts</li><li>I²C LCD</li><li>Pump &amp; valve control</li></ul>
           <div class="links">
-            <button type="button" class="btn btn--solid mag" data-code="code/smart-refill.asm, code/smart-refill.s" data-title="Smart Refill Module · AVR assembly">View code</button>
-            <a class="btn btn--ghost mag" href="https://github.com/JayxZqiox" target="_blank" rel="noopener">GitHub</a>
+            <button type="button" class="btn btn--solid mag" data-code="code/smart-refill.s|vending.S, code/smart-refill.asm|vending.ino" data-title="Smart Refill Module · AVR assembly">View code</button>
           </div>
         </div>
       </article>
