@@ -1,6 +1,6 @@
 # Jay Curayag – Portfolio
 
-Live site: https://jayxzqiox.github.io/FINALPORTFOLIO/
+Live site: https://jayxzqiox.github.io/Portfolio/
 
 ## Folder structure
 
