@@ -293,6 +293,75 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 @keyframes iz-fx{50%{transform:translate(6px,-4px);opacity:.2}}
 .iz-live{transform-box:fill-box;transform-origin:center;animation:pulse 1.4s ease-in-out infinite}
 
+/* ===== Smart Refill scene (16s loop) ===== */
+.rf-water{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.55);animation:rf-level 16s linear infinite}
+@keyframes rf-level{0%,3%{transform:scaleY(.55)}16%,21%{transform:scaleY(.32)}30%,32%{transform:scaleY(.08)}82%,96%{transform:scaleY(.95)}100%{transform:scaleY(.55)}}
+.rf-stream{opacity:0;animation:rf-open 16s linear infinite}
+@keyframes rf-open{0%,2.9%{opacity:0}3%,16%{opacity:1}16.1%,20.9%{opacity:0}21%,30%{opacity:1}30.1%,100%{opacity:0}}
+.rf-valve{animation:rf-valve 16s linear infinite}
+@keyframes rf-valve{0%,2.9%{fill:#5A5F8C}3%,16%{fill:#3BE38B}16.1%,20.9%{fill:#5A5F8C}21%,30%{fill:#3BE38B}30.1%,100%{fill:#5A5F8C}}
+.rf-flow{opacity:0;animation:rf-dash .6s linear infinite,rf-on 16s linear infinite}
+@keyframes rf-dash{to{stroke-dashoffset:-14}}
+@keyframes rf-on{0%,31.9%{opacity:0}32%,82%{opacity:1}82.1%,100%{opacity:0}}
+.rf-imp{transform-box:fill-box;transform-origin:center;animation:rf-imp 16s linear infinite}
+@keyframes rf-imp{0%,32%{transform:rotate(0)}82%,100%{transform:rotate(12turn)}}
+.rf-coin{opacity:0}
+.rf-c1{animation:rf-c1 16s linear infinite}
+@keyframes rf-c1{0%{transform:translateY(-40px);opacity:0}.5%{opacity:1}2.5%{transform:translateY(16px);opacity:1}3.5%,100%{transform:translateY(16px);opacity:0}}
+.rf-c2{animation:rf-c2 16s linear infinite}
+@keyframes rf-c2{0%,18%{transform:translateY(-40px);opacity:0}18.5%{opacity:1}20.5%{transform:translateY(16px);opacity:1}21.5%,100%{transform:translateY(16px);opacity:0}}
+.rf-c3{animation:rf-c3 16s linear infinite}
+@keyframes rf-c3{0%,30.5%{transform:translateY(-40px);opacity:0}31%{opacity:1}33%,35%{transform:translateY(16px);opacity:1}37.5%{transform:translateY(-14px);opacity:1}40%,100%{transform:translateY(-14px);opacity:0}}
+.rf-deny{opacity:0;animation:rf-deny 16s linear infinite}
+@keyframes rf-deny{0%,32.9%{opacity:0}33%,37.9%{opacity:1}38%,100%{opacity:0}}
+.rf-led{animation:rf-led 16s linear infinite}
+@keyframes rf-led{0%,21%{fill:#3BE38B}22%,31%{fill:#FF4D6D}32%,82%{fill:#4D8BFF}83%,100%{fill:#3BE38B}}
+.rf-buzz{opacity:0;animation:rf-buzz 16s linear infinite}
+@keyframes rf-buzz{0%,21.9%{opacity:0}22%,24%,26%,28%{opacity:1}23%,25%,27%,29%{opacity:.15}30%,32.9%{opacity:0}33%,34%,35%{opacity:1}33.5%,34.5%,35.5%,83.9%{opacity:0}84%,86%,88%{opacity:1}85%,87%,89%,100%{opacity:0}}
+.rf-t{opacity:0}
+.rf-t1{opacity:1;animation:rf-t1 16s linear infinite}
+@keyframes rf-t1{0%,21%{opacity:1}21.5%,100%{opacity:0}}
+.rf-t2{animation:rf-t2 16s linear infinite}
+@keyframes rf-t2{0%,21.5%{opacity:0}22%,29.5%{opacity:1}30%,100%{opacity:0}}
+.rf-t3{animation:rf-t3 16s linear infinite}
+@keyframes rf-t3{0%,29.5%{opacity:0}30%,38.5%{opacity:1}39%,100%{opacity:0}}
+.rf-t4{animation:rf-t4 16s linear infinite}
+@keyframes rf-t4{0%,38.5%{opacity:0}39%,82%{opacity:1}82.5%,100%{opacity:0}}
+.rf-t5{animation:rf-t5 16s linear infinite}
+@keyframes rf-t5{0%,82.5%{opacity:0}83%,99%{opacity:1}100%{opacity:0}}
+.rf-s{opacity:.08}
+.rf-s1{opacity:.6;animation:rf-s1 16s linear infinite}
+@keyframes rf-s1{0%,30%{opacity:.6}30.5%,100%{opacity:.08}}
+.rf-s2{animation:rf-s2 16s linear infinite}
+@keyframes rf-s2{0%,21.5%{opacity:.08}22%,44%{opacity:.6}44.5%,100%{opacity:.08}}
+.rf-s3{animation:rf-s3 16s linear infinite}
+@keyframes rf-s3{0%,29.5%{opacity:.08}30%,39%{opacity:.6}39.5%,100%{opacity:.08}}
+.rf-s4{animation:rf-s4 16s linear infinite}
+@keyframes rf-s4{0%,29.5%{opacity:.08}30%,82%{opacity:.6}82.5%,100%{opacity:.08}}
+.rf-s5{animation:rf-s5 16s linear infinite}
+@keyframes rf-s5{0%,82.5%{opacity:.08}83%,97%{opacity:.6}97.5%,100%{opacity:.08}}
+
+/* ===== code viewer ===== */
+button.btn{cursor:pointer;color:inherit;border:0}
+button.btn--solid{color:var(--bg)}
+button.btn--ghost{border:1.5px solid var(--line)}
+.code-dlg{width:min(920px,94vw);max-height:88vh;margin:auto;border:1px solid var(--line);border-radius:20px;background:#0E1030;color:#E6E7FF;padding:0;overflow:hidden}
+.code-dlg::backdrop{background:rgba(11,13,38,.65);backdrop-filter:blur(4px)}
+.code-dlg__bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1.25rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.code-dlg__title{font:700 1rem var(--display);letter-spacing:-.01em}
+.code-dlg__tools{display:flex;gap:.5rem;align-items:center}
+.code-dlg__tools button,.code-dlg__tools a{font:700 .85rem var(--body);color:#E6E7FF;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:.4rem .9rem;cursor:pointer;text-decoration:none}
+.code-dlg__tools button:hover,.code-dlg__tools a:hover{border-color:#8B6CFF}
+.code-dlg__tabs{display:flex;gap:.3rem;padding:.6rem 1.25rem 0;border-bottom:1px solid rgba(255,255,255,.1);overflow-x:auto}
+.code-dlg__tabs[hidden]{display:none}
+.code-dlg__tabs button{font:600 .85rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:rgba(230,231,255,.6);background:none;border:0;border-bottom:2px solid transparent;padding:.45rem .9rem;cursor:pointer;white-space:nowrap}
+.code-dlg__tabs button:hover{color:#E6E7FF}
+.code-dlg__tabs button[aria-selected="true"]{color:#E6E7FF;border-bottom-color:#2DD4EE}
+.code-dlg pre{margin:0;overflow:auto;max-height:calc(88vh - 60px);padding:1rem 0;font:500 .84rem/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;counter-reset:l}
+.code-dlg .ln{display:block;min-height:1.65em;padding:0 1.25rem 0 0;white-space:pre}
+.code-dlg .ln::before{counter-increment:l;content:counter(l);display:inline-block;width:3.2em;padding-right:1em;text-align:right;color:rgba(230,231,255,.3);user-select:none}
+.t-cm{color:#7C82B8;font-style:italic}.t-lbl{color:#FFB020}.t-ins{color:#2DD4EE;font-weight:700}.t-dir{color:#FF5C8A}.t-reg{color:#C3A6FF}.t-num{color:#3BE38B}
+
 /* responsive */
 @media (max-width:900px){
   .about{grid-template-columns:1fr}

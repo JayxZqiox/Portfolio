@@ -79,6 +79,59 @@
     });
   }));
 
+  /* code viewer */
+  const dlg = document.getElementById('codeDlg');
+  if (dlg) {
+    const out = dlg.querySelector('code'), ttl = dlg.querySelector('.code-dlg__title');
+    const copyBtn = dlg.querySelector('[data-copy]'), dl = dlg.querySelector('[data-dl]');
+    let raw = '';
+    const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    const hlLine = line => {
+      const ci = line.search(/;|\/\//);
+      const code = ci > -1 ? line.slice(0, ci) : line, cm = ci > -1 ? line.slice(ci) : '';
+      const m = code.match(/^(\s*)([A-Za-z_]\w*:)?(\s*)(\.?[A-Za-z]+)?(.*)$/);
+      let html = esc(code);
+      if (m) {
+        const [, ind, lbl = '', sp, op = '', rest] = m;
+        html = esc(ind) + (lbl ? `<span class="t-lbl">${esc(lbl)}</span>` : '') + esc(sp) +
+          (op ? `<span class="${op[0] === '.' ? 't-dir' : 't-ins'}">${esc(op)}</span>` : '') +
+          esc(rest).replace(/\b([rR]\d{1,2})\b/g, '<span class="t-reg">$1</span>')
+                   .replace(/(\b0x[\dA-Fa-f]+|\b0b[01]+|\b\d+)\b/g, '<span class="t-num">$1</span>');
+      }
+      return `<span class="ln">${html}${cm ? `<span class="t-cm">${esc(cm)}</span>` : ''}</span>`;
+    };
+    const tabs = dlg.querySelector('.code-dlg__tabs');
+    const load = async path => {
+      dl.href = path; dl.setAttribute('download', path.split('/').pop());
+      out.textContent = 'Loading…'; raw = '';
+      tabs.querySelectorAll('button').forEach(t => t.setAttribute('aria-selected', t.dataset.path === path));
+      try {
+        const r = await fetch(path);
+        if (!r.ok) throw new Error(r.status);
+        raw = (await r.text()).replace(/\r\n?/g, '\n').replace(/\t/g, '    ');
+        out.innerHTML = raw.split('\n').map(hlLine).join('');
+      } catch {
+        out.textContent = 'Could not load ' + path + '. Open the live site (GitHub Pages) or a local server instead of the file directly.';
+      }
+    };
+    /* data-code takes one path or several separated by commas: each one gets a tab */
+    document.querySelectorAll('[data-code]').forEach(b => b.addEventListener('click', () => {
+      const files = b.dataset.code.split(',').map(s => s.trim()).filter(Boolean);
+      ttl.textContent = b.dataset.title || files[0];
+      tabs.innerHTML = files.map(f => `<button type="button" role="tab" data-path="${esc(f)}">${esc(f.split('/').pop())}</button>`).join('');
+      tabs.hidden = files.length < 2;
+      tabs.querySelectorAll('button').forEach(t => t.addEventListener('click', () => load(t.dataset.path)));
+      dlg.showModal();
+      load(files[0]);
+    }));
+    dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    copyBtn.addEventListener('click', () => {
+      if (!raw) return;
+      navigator.clipboard.writeText(raw).then(() => { copyBtn.textContent = 'Copied'; setTimeout(() => copyBtn.textContent = 'Copy', 1500); });
+    });
+  }
+
   if (RM) { drawNet(false); return; }
 
   /* tilt + magnetic + cursor (mouse only) */
